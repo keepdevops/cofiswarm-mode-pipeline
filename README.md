@@ -1,20 +1,16 @@
 # cofiswarm-mode-pipeline
 
-Cofiswarm component: `mode-pipeline`.
+Mode plugin service (pipeline) — HTTP execute endpoint for `cofiswarm-dispatch`.
 
-- Layout: [REPO-STANDARD-LAYOUT](https://github.com/keepdevops/cofiswarmdev/blob/main/docs/REPO-STANDARD-LAYOUT.md)
-- Migration: [MIGRATION-SPRINTS](https://github.com/keepdevops/cofiswarmdev/blob/main/docs/MIGRATION-SPRINTS.md)
+- SDK: [cofiswarm-mode-sdk](../cofiswarm-mode-sdk)
+- Legacy C++: `legacy/cpp/`
+- Config gate: `dispatch_url` + `slot_manager_url` in `test/standalone/etc/cofiswarm/mode-pipeline/mode-pipeline.yaml`
 
-## FHS paths
-
-| Path | Purpose |
-|------|---------|
-| `/etc/cofiswarm/mode-pipeline/` | config |
-| `/var/lib/cofiswarm/mode-pipeline/` | state |
-| `/var/log/cofiswarm/mode-pipeline/` | logs |
-
-## Test
+## Run
 
 ```bash
-./test/scripts/assert-layout.sh mode-pipeline
+make build
+./bin/cofiswarm-mode-pipeline -config test/standalone/etc/cofiswarm/mode-pipeline/mode-pipeline.yaml
 ```
+
+Default listen: `:8022`
